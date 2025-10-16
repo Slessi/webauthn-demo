@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebAuthn Demo - Key Creation & Message Signing</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background: #f5f5f5;
+      }
+      .container {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        margin-bottom: 30px;
+      }
+      .section {
+        margin-bottom: 30px;
+        padding: 20px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+      }
+      button {
+        background: #007aff;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        margin: 10px 10px 10px 0;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background: #0056cc;
+      }
+      button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        margin: 10px 0;
+        box-sizing: border-box;
+      }
+      textarea {
+        height: 100px;
+        resize: vertical;
+      }
+      .output {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 15px;
+        margin: 10px 0;
+        font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
+        font-size: 13px;
+        white-space: pre-wrap;
+        word-break: break-all;
+        max-height: 300px;
+        overflow-y: auto;
+      }
+      .status {
+        padding: 10px;
+        border-radius: 6px;
+        margin: 10px 0;
+      }
+      .success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      .info {
+        background: #d1ecf1;
+        color: #0c5460;
+        border: 1px solid #bee5eb;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🔐 WebAuthn Demo - Passkey Creation & Message Signing</h1>
+
+      <div class="section">
+        <h3>Step 1: Create WebAuthn Credential</h3>
+        <p>
+          This will create a new passkey using your device's biometric
+          authentication, hardware key, or password manager.
+        </p>
+        <button id="createCredential" onclick="createWebAuthnCredential()">
+          Create Passkey
+        </button>
+        <div id="credentialStatus" class="status" style="display: none"></div>
+        <div id="credentialOutput" class="output" style="display: none"></div>
+      </div>
+
+      <div class="section">
+        <h3>Step 2: Sign a Message</h3>
+        <p>Enter a message to sign with your created passkey:</p>
+        <textarea id="messageInput" placeholder="Enter message to sign...">
+Hello, WebAuthn! This is a test message.</textarea
+        >
+        <button id="signMessage" onclick="signMessage()" disabled>
+          Sign Message
+        </button>
+        <div id="signatureStatus" class="status" style="display: none"></div>
+        <div id="signatureOutput" class="output" style="display: none"></div>
+      </div>
+    </div>
+
+    <script src="./frontend.js"></script>
+  </body>
+</html>
